@@ -1,0 +1,40 @@
+COTIZADOR ESCALA HUMANA V75 — PAQUETE PWA
+
+CONTENIDO
+- index.html: copia del cotizador con registro PWA añadido.
+- manifest.webmanifest: nombre, icono y modo de aplicación.
+- sw.js: caché de archivos y respaldo para uso sin conexión.
+- icons/: iconos de instalación.
+
+IMPORTANTE
+Este paquete todavía debe publicarse en una dirección HTTPS para instalarlo como PWA en Android. No se instala abriendo index.html desde Archivos ni usando file://.
+
+PUBLICACIÓN SENCILLA CON GITHUB PAGES
+1. En una computadora, entra a https://github.com y crea una cuenta si no tienes.
+2. Crea un repositorio nuevo, por ejemplo cotizador-escala-humana.
+3. Sube TODOS los archivos y carpetas de este ZIP, conservando su estructura.
+4. En el repositorio abre Settings > Pages.
+5. En Build and deployment selecciona Deploy from a branch; rama main y carpeta /(root); guarda.
+6. Espera a que GitHub Pages publique la dirección HTTPS.
+
+INSTALACIÓN EN LA TABLET SAMSUNG
+1. Abre la dirección HTTPS publicada en Google Chrome.
+2. Espera a que termine de cargar el cotizador una vez con internet.
+3. Abre el menú ⋮ de Chrome y elige Instalar aplicación o Añadir a pantalla de inicio.
+4. Confirma. Se creará el icono Cotizador EH y abrirá en pantalla independiente.
+5. Abre la aplicación una vez conectado a internet antes de probar el modo avión.
+
+PRUEBAS OBLIGATORIAS
+- Crear una cotización de prueba, cerrar y volver a abrir la app.
+- Probar imágenes externas con y sin internet.
+- Imprimir una cotización y revisar que Android muestre el diálogo de impresión/Guardar como PDF.
+- No borres los datos del navegador ni desinstales la app antes de respaldar cotizaciones.
+
+DATOS Y ALMACENAMIENTO
+La aplicación conserva los mecanismos localStorage e IndexedDB del HTML. Pero el almacenamiento de la PWA pertenece a su nueva dirección web y NO se importa automáticamente desde una copia abierta como archivo local o desde otra dirección. Antes de usarla en producción, importa o recrea tus datos en la nueva instalación usando las opciones de respaldo del propio cotizador, si están disponibles. Conserva intacto el HTML original.
+
+IMPRESIÓN
+Se dejó intacta la función original que imprime mediante un iframe y window.print(). La compatibilidad final debe verificarse en tu modelo Samsung/versión de Android; esta entrega no puede garantizar el comportamiento del diálogo de impresión sin una prueba en el dispositivo.
+
+MODO SIN CONEXIÓN
+El Service Worker precarga el cotizador y sus iconos. Los recursos externos se guardan en caché cuando se descargan por primera vez con internet. Por ello, tipografías, PDF.js, QR y fotografías externas pueden no estar disponibles la primera vez sin conexión o si nunca se cargaron previamente.
