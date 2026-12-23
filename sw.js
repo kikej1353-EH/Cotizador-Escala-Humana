@@ -1,4 +1,4 @@
-const CACHE_NAME = 'escala-humana-cotizador-v75-v1';
+const CACHE_NAME = 'escala-humana-cotizador-v75-v2';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
 
 self.addEventListener('install', event => {

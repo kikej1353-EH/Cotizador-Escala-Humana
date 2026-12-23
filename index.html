@@ -3064,16 +3064,7 @@ function obPrint(campo){
  const estilos=[...document.querySelectorAll('style:not(#pg),link[rel="stylesheet"]')].map(e=>e.outerHTML).join("");
  const f=document.createElement("iframe");f.id="obframe";f.style.cssText="position:fixed;left:-9999px;width:1056px;height:816px;border:0";
  f.onload=async()=>{const w=f.contentWindow;await w.document.fonts.ready;w.onafterprint=()=>f.remove();w.focus();w.print()};
- f.srcdoc=`<!doctype html><meta charset="utf-8"><title>${esc(q.folio)} ${titulo}</title>${estilos}<style>${css}</style><body>${cover}${body}
-<script>
-// Registro PWA: no modifica el almacenamiento ni la lógica del cotizador.
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('No se pudo activar el modo sin conexión:', err));
-  });
-}
-</script>
-</body>`;
+ f.srcdoc=`<!doctype html><meta charset="utf-8"><title>${esc(q.folio)} ${titulo}</title>${estilos}<style>${css}</style><body>${cover}${body}</body>`;
  $("#obframe")?.remove();document.body.append(f);
 }
 let obT;addEventListener("resize",()=>{clearTimeout(obT);obT=setTimeout(()=>{if(S.v=="obra")obRedraw()},150)});
@@ -3156,3 +3147,12 @@ body.foto main .doc-header{background:color-mix(in srgb,var(--bg-surface) 86%,tr
 body.foto main .doc-header .doc-title{color:var(--ink-primary)!important}
 body.foto main .doc-header :is(.doc-kicker,.doc-subtitle,.doc-subtitle b){color:var(--ink-secondary)!important}
 }</style>
+
+<script>
+// Registro de la PWA en el documento principal (fuera de las plantillas de impresión).
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('No se pudo activar el modo sin conexión:', err));
+  });
+}
+</script>

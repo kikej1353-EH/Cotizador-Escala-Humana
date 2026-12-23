@@ -1,40 +1,27 @@
-COTIZADOR ESCALA HUMANA V75 — PAQUETE PWA
+COTIZADOR ESCALA HUMANA V75 — PWA CORREGIDA
 
-CONTENIDO
-- index.html: copia del cotizador con registro PWA añadido.
-- manifest.webmanifest: nombre, icono y modo de aplicación.
-- sw.js: caché de archivos y respaldo para uso sin conexión.
-- icons/: iconos de instalación.
+Esta versión parte del HTML original y agrega únicamente metadatos PWA y el registro del Service Worker en el documento principal. La plantilla de impresión por iframe se conserva intacta.
 
-IMPORTANTE
-Este paquete todavía debe publicarse en una dirección HTTPS para instalarlo como PWA en Android. No se instala abriendo index.html desde Archivos ni usando file://.
+ARCHIVOS
+- index.html: cotizador original con configuración PWA.
+- manifest.webmanifest: nombre, iconos y modo de visualización.
+- sw.js: caché offline (versión v2).
+- icons/: iconos de la aplicación.
 
-PUBLICACIÓN SENCILLA CON GITHUB PAGES
-1. En una computadora, entra a https://github.com y crea una cuenta si no tienes.
-2. Crea un repositorio nuevo, por ejemplo cotizador-escala-humana.
-3. Sube TODOS los archivos y carpetas de este ZIP, conservando su estructura.
-4. En el repositorio abre Settings > Pages.
-5. En Build and deployment selecciona Deploy from a branch; rama main y carpeta /(root); guarda.
-6. Espera a que GitHub Pages publique la dirección HTTPS.
+ACTUALIZAR GITHUB
+1. Descomprime este ZIP.
+2. En tu repositorio de GitHub, reemplaza index.html, sw.js, manifest.webmanifest y la carpeta icons por los de esta versión.
+3. Confirma los cambios (Commit changes). GitHub Pages publicará la actualización.
+4. Espera a que Pages termine de desplegar.
 
-INSTALACIÓN EN LA TABLET SAMSUNG
-1. Abre la dirección HTTPS publicada en Google Chrome.
-2. Espera a que termine de cargar el cotizador una vez con internet.
-3. Abre el menú ⋮ de Chrome y elige Instalar aplicación o Añadir a pantalla de inicio.
-4. Confirma. Se creará el icono Cotizador EH y abrirá en pantalla independiente.
-5. Abre la aplicación una vez conectado a internet antes de probar el modo avión.
+IMPORTANTE EN LA TABLET
+Si ya abriste la versión anterior: en Chrome Android abre la dirección del cotizador, entra a Configuración del sitio > Almacenamiento y elimina los datos del sitio, o borra los datos de navegación de ese sitio. Después vuelve a cargar la página. Si ya instalaste la PWA anterior, desinstálala y vuelve a instalarla después de verificar la nueva versión.
 
 PRUEBAS OBLIGATORIAS
-- Crear una cotización de prueba, cerrar y volver a abrir la app.
-- Probar imágenes externas con y sin internet.
-- Imprimir una cotización y revisar que Android muestre el diálogo de impresión/Guardar como PDF.
-- No borres los datos del navegador ni desinstales la app antes de respaldar cotizaciones.
+- Abrir Inicio y Calendario de obra.
+- Abrir una cotización y recorrer sus apartados.
+- Imprimir a PDF y revisar que no aparezca texto adicional.
+- Cerrar y reabrir para comprobar datos.
+- Probar modo avión después de haber abierto una vez la aplicación con internet.
 
-DATOS Y ALMACENAMIENTO
-La aplicación conserva los mecanismos localStorage e IndexedDB del HTML. Pero el almacenamiento de la PWA pertenece a su nueva dirección web y NO se importa automáticamente desde una copia abierta como archivo local o desde otra dirección. Antes de usarla en producción, importa o recrea tus datos en la nueva instalación usando las opciones de respaldo del propio cotizador, si están disponibles. Conserva intacto el HTML original.
-
-IMPRESIÓN
-Se dejó intacta la función original que imprime mediante un iframe y window.print(). La compatibilidad final debe verificarse en tu modelo Samsung/versión de Android; esta entrega no puede garantizar el comportamiento del diálogo de impresión sin una prueba en el dispositivo.
-
-MODO SIN CONEXIÓN
-El Service Worker precarga el cotizador y sus iconos. Los recursos externos se guardan en caché cuando se descargan por primera vez con internet. Por ello, tipografías, PDF.js, QR y fotografías externas pueden no estar disponibles la primera vez sin conexión o si nunca se cargaron previamente.
+La impresión debe probarse en el dispositivo Android real.
