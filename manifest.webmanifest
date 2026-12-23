@@ -1,8 +1,8 @@
 {
   "id": "/Cotizador-Escala-Humana/",
-  "name": "Cotizador FARO",
-  "short_name": "FARO",
-  "description": "Cotizador de proyectos y mobiliario FARO",
+  "name": "Escala Humana",
+  "short_name": "Escala Humana",
+  "description": "Cotizador de proyectos de arquitectura e interiorismo de Escala Humana",
   "lang": "es-MX",
   "start_url": "/Cotizador-Escala-Humana/",
   "scope": "/Cotizador-Escala-Humana/",
