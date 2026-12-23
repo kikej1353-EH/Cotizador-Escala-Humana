@@ -3301,6 +3301,8 @@ body.foto main .doc-header :is(.doc-kicker,.doc-subtitle,.doc-subtitle b){color:
 @media print{.xtoast,.xdlg{display:none!important}}
 </style>
 <style>.slide.limpia::before,.slide.limpia::after,.slide.limpia .pics::before,.slide.limpia .pics::after,.slide.limpia .pics>div::after{display:none!important}</style>
+<style>/* portada con foto: texto blanco en cualquier estilo */
+.sheet.slide>.bg:has(img)~h1,.sheet.slide>.bg:has(img)~.brand,.sheet.slide>.bg:has(img)~.cl{color:#F4F2EF!important}</style>
 <style id="proyectos-angosto">@media screen{
 .plwrap{container:pl/inline-size}
 @container pl (max-width:1100px){.plist tr>:nth-child(4){display:none}}
