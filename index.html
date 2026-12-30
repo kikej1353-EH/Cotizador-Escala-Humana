@@ -3486,50 +3486,6 @@ body.foto .ob .obpanel>p{color:var(--ink-primary)}
 }</style>
 <style>.ld{white-space:pre-line;margin-top:2px}</style>
 <style>@media screen and (hover:hover){#categoriesContainer textarea.desc::placeholder{opacity:0;transition:opacity .15s}#categoriesContainer tr:hover textarea.desc::placeholder,#categoriesContainer tr:focus-within textarea.desc::placeholder{opacity:.75}}</style>
-<style>.acbar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);z-index:40000;display:flex;align-items:center;gap:12px;max-width:min(92vw,560px);padding:8px 8px 8px 16px;border-radius:999px;background:#1C1B1A;color:#fff;font:500 12px/1.35 Inter,Montserrat,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:.18s}.acbar.on{opacity:1;visibility:visible;transform:translate(-50%,0)}.acbar b{color:#B9F2C0}.acbar button{flex:none;border:0;border-radius:99px;padding:6px 12px;background:#fff;color:#1C1B1A;font:700 11.5px inherit;cursor:pointer}.acbar a{color:#C9C6C1;font-size:10.5px}@media print{.acbar{display:none}}</style>
-<script>
-/* autocorrector en español: reglas locales + LanguageTool (languagetool.org) */
-(()=>{const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
-let on=ls("ac-off")!="1",skipW=new Set;try{skipW=new Set(JSON.parse(ls("ac-skip")||"[]"))}catch(e){}
-const W={};"instalación iluminación también además eléctrico eléctrica eléctricos eléctricas cerámica cerámico diseño diseños tamaño baño baños pequeño pequeña lámpara lámparas carpintería cancelería herrería albañilería plomería plafón vinílica porcelánico metálico metálica acrílico mármol rápido fácil según están área áreas línea líneas jardín recámara sillón escritorio albañil baldosín teléfono diámetro métrico electrónico fotografía categoría categorías".split(" ").forEach(w=>{const p=w.replace("ñ","n").normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(p!=w)W[p]=w});
-const bare=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const like=(a,b)=>a[0]==a[0].toUpperCase()&&a[0]!=a[0].toLowerCase()?b[0].toUpperCase()+b.slice(1):b;
-const local=(t,start)=>{let o=t.replace(/[\p{L}]+/gu,w=>{const l=w.toLowerCase();if(skipW.has(l)||(w.length>1&&w==w.toUpperCase()))return w;if(W[l])return like(w,W[l]);const m=l.match(/^(\p{L}{3,})(c|s)ion$/u);return m?like(w,m[1]+m[2]+"ión"):w}).replace(/(\S) {2,}(?=\S)/g,"$1 ").replace(/ +([,;:])/g,"$1");
-if(start&&!/^\s*\S*[@/]/.test(o))o=o.replace(/^(\s*)(\p{Ll})(?=\p{Ll})/u,(m,a,c)=>a+c.toUpperCase());return o};
-const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return p[b.length]};
-const cache=new Map;
-const remote=async t=>{if(!navigator.onLine||t.length<4||t.length>5000)return t;if(cache.has(t))return cache.get(t);
-try{const c=new AbortController,id=setTimeout(()=>c.abort(),5000),r=await fetch("https://api.languagetool.org/v2/check",{method:"POST",signal:c.signal,body:new URLSearchParams({text:t,language:"es"})});clearTimeout(id);if(!r.ok)return t;
-let o=t;for(const m of (await r.json()).matches.sort((a,b)=>b.offset-a.offset)){const w=t.substr(m.offset,m.length),x=m.replacements[0]?.value,k=m.rule.issueType;if(!x||!["misspelling","grammar"].includes(k)||/\d/.test(w)||skipW.has(w.toLowerCase()))continue;
-const accents=bare(w)==bare(x),close=w.length>3&&w==w.toLowerCase()&&lev(w,x.toLowerCase())<=2;if(!accents&&!close&&!(k=="grammar"&&lev(w,x)<=2))continue;o=o.slice(0,m.offset)+x+o.slice(m.offset+m.length)}
-cache.set(t,o);return o}catch(e){return t}};
-const fix=async(t,start=true)=>local(await remote(local(t,start)),start);
-const bar=document.createElement("div");bar.className="acbar";bar.setAttribute("role","status");let tm;
-const show=(html,label,act,ms)=>{if(!bar.isConnected)document.body.append(bar);bar.innerHTML=`<span>${html}</span><a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a><button type="button">${label}</button>`;const b=bar.querySelector("button");b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{bar.classList.remove("on");act()};bar.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>bar.classList.remove("on"),ms)};
-const power=v=>{on=v;ls("ac-off",v?"0":"1");show(v?"Autocorrector <b>activado</b>":"Autocorrector apagado",v?"Apagar":"Activar",()=>power(!v),4000)};
-const esc2=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
-const words=s=>s.match(/[\p{L}]+/gu)||[];
-const isText=el=>el?.isContentEditable||((el?.tagName=="TEXTAREA"||(el?.tagName=="INPUT"&&el.type=="text"))&&!el.matches("[data-dpt],[readonly]")&&!/numeric|decimal|email|tel/.test(el.inputMode)&&!/folio|mail|tel|url|pass/i.test((el.dataset.k||"")+el.id+el.name));
-const keyOf=el=>{const d=[...el.attributes].filter(a=>a.name.startsWith("data-")||a.name=="id");return d.length?el.tagName.toLowerCase()+d.map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join(""):null};
-const put=(el,v)=>{el.value=v;const k=el.dataset.k;if(k){const a=k.split("."),last=a.pop(),o=a.reduce((o,x)=>o?.[x],S);if(!o)return;o[last]=v;if(["proj","cli","loc"].includes(last))S.q.forEach(x=>{if(bf(x.folio)==bf(Q().folio))x[last]=v});save()}
-else{el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))}};
-const told=(a,b,undo)=>{const x=words(a),y=words(b),d=[];x.forEach((w,i)=>{if(y[i]&&w!=y[i])d.push([w,y[i]])});const txt=d.length?`<b>Corregido:</b> ${d.slice(0,2).map(([p,q])=>esc2(p)+" → "+esc2(q)).join(", ")}${d.length>2?` y ${d.length-2} más`:""}`:"<b>Texto corregido</b>";
-show(txt,"Deshacer",()=>{d.forEach(([p])=>skipW.add(p.toLowerCase()));ls("ac-skip",JSON.stringify([...skipW]));undo()},6000)};
-const dirty=new WeakSet;
-addEventListener("focusin",e=>{const el=e.target;if(!isText(el))return;el.setAttribute("spellcheck","true");el.setAttribute("lang","es");el.setAttribute("autocorrect","on")},true);
-addEventListener("input",e=>{if(e.isTrusted&&isText(e.target))dirty.add(e.target.isContentEditable?e.target.closest("[contenteditable]"):e.target)},true);
-addEventListener("focusout",async e=>{const el=e.target;if(!dirty.has(el))return;dirty.delete(el);if(!on)return;const proj=Q();
-if(el.isContentEditable){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),L=[];for(let n;(n=w.nextNode());)if(n.data.trim())L.push([n,n.data]);let any;
-for(const[n,old]of L){const v=await fix(old,n===L[0][0]);if(v!=old&&n.data==old&&document.activeElement!=el){n.data=v;(any||=[]).push([n,old,v])}}
-if(any){const save2=()=>el.dispatchEvent(new Event("input",{bubbles:true}));save2();told(any.map(a=>a[1]).join(" "),any.map(a=>a[2]).join(" "),()=>{any.forEach(([n,o])=>n.data=o);save2()})}return}
-const old=el.value,key=keyOf(el);if(!/\p{L}{2}/u.test(old))return;const v=await fix(old);if(v==old||Q()!==proj)return;
-const find=()=>el.isConnected?el:key&&document.querySelector(key),t=find();if(!t||t.value!=old||document.activeElement==t)return;put(t,v);
-told(old,v,()=>{const u=find();if(u&&u.value==v)put(u,old)})},true);
-addEventListener("keydown",e=>{if(e.altKey&&e.code=="KeyA"){e.preventDefault();power(!on)}});
-addEventListener("focusin",e=>{if(isText(e.target)&&!on&&!bar.classList.contains("on"))show("Autocorrector apagado","Activar",()=>power(true),3000)});
-window.acFix=fix;
-})();
-</script>
 <script>
 /* precio unitario: comas automáticas al escribir */
 function moneyCh(v){return Math.max(1,v.length-.65*(v.split(",").length-1))}
